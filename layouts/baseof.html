@@ -4,12 +4,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+    {{/* A trial page describes itself with the start of its own abstract: one
+         site-wide description repeated on ~12k record pages reads as duplicate
+         content to search engines and makes every result snippet identical. */}}
+    {{ $description := site.Params.description }}
+    {{ with .Description }}{{ $description = . }}{{ end }}
+    {{ with .Params.trial }}{{ with .abstract }}{{ $description = . | plainify | strings.TrimSpace | truncate 160 }}{{ end }}{{ end }}
+    <meta name="description" content="{{ $description }}">
     <link rel="canonical" href="{{ .Permalink }}">
-    {{/* The Markdown prototype duplicates records published under /trials/.
-         Two indexable URLs for one registration would split Scholar's view of
-         it, so the prototype is kept out of the index and the sitemap. */}}
-    {{ if eq .Section "md-prototype" }}<meta name="robots" content="noindex,nofollow">{{ end }}
+    {{ if site.Params.noindex }}<meta name="robots" content="noindex">{{ end }}
+    {{ with .Params.trial }}{{ partial "jsonld.html" (dict "trial" . "page" $) }}{{ end }}
     {{ with .OutputFormats.Get "rss" }}
       <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
     {{ end }}

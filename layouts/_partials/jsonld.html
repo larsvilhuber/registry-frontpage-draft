@@ -1,0 +1,38 @@
+{{- /*
+  schema.org JSON-LD for a trial page.  This is for general web search (Google,
+  Bing); Google Scholar reads the citation_* tags instead and ignores it.
+
+  Type: ScholarlyArticle inside a Periodical, matching the journal-like
+  presentation of the citation_* tags.  Crossref registers these DOIs as
+  "dataset" and OSF Registries uses schema.org Dataset, but Dataset would put
+  the records into Google Dataset Search, which they are not.  The item-type
+  question is open: see DEPLOYMENT-GUIDE.md.
+*/ -}}
+{{- $t := .trial -}}
+{{- $page := .page -}}
+{{- $authors := slice -}}
+{{- range $t.authors -}}
+  {{- $a := dict "@type" "Person" "name" .name -}}
+  {{- with .affiliation -}}{{- $a = merge $a (dict "affiliation" (dict "@type" "Organization" "name" .)) -}}{{- end -}}
+  {{- $authors = $authors | append $a -}}
+{{- end -}}
+{{- $periodical := dict "@type" "Periodical" "name" site.Params.registryName "publisher" (dict "@type" "Organization" "name" site.Params.publisherName) -}}
+{{- with site.Params.issn -}}{{- $periodical = merge $periodical (dict "issn" .) -}}{{- end -}}
+{{- $doc := dict
+      "@context" "https://schema.org"
+      "@type" "ScholarlyArticle"
+      "@id" $page.Permalink
+      "url" $page.Permalink
+      "headline" (truncate 110 $t.title)
+      "name" $t.title
+      "author" $authors
+      "datePublished" $t.registered
+      "isPartOf" $periodical
+      "publisher" (dict "@type" "Organization" "name" site.Params.publisherName)
+      "identifier" $t.rct_id
+-}}
+{{- with $t.last_update -}}{{- $doc = merge $doc (dict "dateModified" .) -}}{{- end -}}
+{{- with $t.abstract -}}{{- $doc = merge $doc (dict "abstract" .) -}}{{- end -}}
+{{- with $t.keywords -}}{{- $doc = merge $doc (dict "keywords" (delimit . ", ")) -}}{{- end -}}
+{{- with or $page.Params.concept_doi $t.doi -}}{{- $doc = merge $doc (dict "sameAs" (printf "https://doi.org/%s" .)) -}}{{- end -}}
+<script type="application/ld+json">{{ $doc | jsonify | safeJS }}</script>

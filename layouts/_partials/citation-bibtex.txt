@@ -1,5 +1,4 @@
-{{- /* Renders a full BibTeX entry for a trial.  Shared by layouts/trials/ and
-       layouts/md-prototype/ so both content models emit the same record. */ -}}
+{{- /* Renders a full BibTeX entry for a trial (layouts/trials/page.bibtex.bib). */ -}}
 {{- $t := . -}}
 {{- $title := partial "bibtex-escape.txt" $t.title -}}
 {{- $authorNames := slice -}}

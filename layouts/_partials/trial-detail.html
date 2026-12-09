@@ -1,14 +1,15 @@
-{{/* Shared body for a single registration.
-
-     Both content models in CLAUDE.md render through this one partial -- the
-     content adapter (content/trials/) and the one-file-per-trial prototype
-     (content/md-prototype/) -- so the two can be compared without the templates
-     drifting apart. */}}
+{{/* Body of a single registration page (content adapter: content/trials/). */}}
 {{ $t := .Params.trial }}
 {{ partial "trial-toc.html" $t }}
 {{ partial "coins.html" $t }}
-<article class="trial" itemscope itemtype="https://schema.org/ScholarlyArticle">
-  <h1 itemprop="headline">{{ $t.title }}</h1>
+{{/* Structured data for general search is in <head> as JSON-LD
+     (_partials/jsonld.html), not as microdata here. */}}
+<article class="trial">
+  <h1>{{ $t.title }}</h1>
+  {{/* Authors go on the line directly below the title: Scholar's inclusion
+       guidelines expect that layout, and it cross-checks the visible page
+       against citation_author. Keep "How to cite" below, not between them. */}}
+  {{ partial "authors.html" $t }}
 
   <details class="how-to-cite" id="how-to-cite" open>
     <summary><h2>How to cite</h2></summary>
@@ -26,11 +27,10 @@
     </p>
   </details>
 
-  {{ partial "authors.html" $t }}
-
   <dl class="trial-meta">
     <dt>Registry ID</dt><dd>{{ $t.rct_id }}</dd>
-    {{ with $t.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">https://doi.org/{{ . }}</a></dd>{{ end }}
+    {{ with .Params.concept_doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">https://doi.org/{{ . }}</a></dd>{{ end }}
+    {{ with $t.doi }}{{ if ne . $.Params.concept_doi }}<dt>DOI (this version)</dt><dd><a href="https://doi.org/{{ . }}">https://doi.org/{{ . }}</a></dd>{{ end }}{{ end }}
     <dt>First registered</dt><dd><time datetime="{{ $t.registered }}">{{ $t.registered }}</time></dd>
     {{ with $t.last_update }}<dt>Last updated</dt><dd><time datetime="{{ . }}">{{ . }}</time></dd>{{ end }}
     <dt>Status</dt><dd>{{ humanize (replace $t.status "_" " ") }}</dd>

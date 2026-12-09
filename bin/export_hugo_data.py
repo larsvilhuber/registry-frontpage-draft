@@ -7,7 +7,6 @@ single source of truth for the Hugo build:
 
     python3 bin/export_hugo_data.py                     # full export
     python3 bin/export_hugo_data.py --limit 25          # small sample
-    python3 bin/export_hugo_data.py --markdown-out content/md-prototype
 
 Stdlib only -- no pandas -- so the GitHub Actions workflow needs no pip install.
 """
@@ -250,45 +249,12 @@ def build_record(row):
     }
 
 
-def yaml_scalar(value):
-    return json.dumps(value, ensure_ascii=False)  # JSON strings are valid YAML
-
-
-def write_markdown(records, directory):
-    """Emit one Markdown file per trial -- the alternative to the content adapter.
-
-    The whole record is nested under `params.trial` so these pages render through
-    exactly the same template as the content-adapter pages.  Taxonomy terms are
-    deliberately NOT emitted here: the prototype duplicates records that already
-    exist under /trials/, and listing them twice would pollute the taxonomy pages.
-
-    Kept so both content models in CLAUDE.md can be built and compared from the
-    same export.  See HUGO.md for the trade-off.
-    """
-    os.makedirs(directory, exist_ok=True)
-    for record in records:
-        path = os.path.join(directory, f"{record['number']}.md")
-        with open(path, "w", encoding="utf-8") as handle:
-            handle.write("---\n")
-            handle.write(f"title: {yaml_scalar(record['title'])}\n")
-            handle.write(f"date: {yaml_scalar(record['registered'])}\n")
-            handle.write(f"lastmod: {yaml_scalar(record['last_update'] or record['registered'])}\n")
-            handle.write(f"slug: {yaml_scalar(record['number'])}\n")
-            handle.write("params:\n")
-            # A JSON object is valid YAML flow mapping, so the record round-trips
-            # without hand-rolling a YAML emitter.
-            handle.write(f"  trial: {json.dumps(record, ensure_ascii=False, sort_keys=True)}\n")
-            handle.write("---\n")
-    return len(records)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--input", default="exports/trials.csv", help="registry CSV export")
     parser.add_argument("--out", default="data/trials.json", help="JSON consumed by Hugo")
     parser.add_argument("--limit", type=int, default=0, help="export only the first N trials")
-    parser.add_argument("--markdown-out", default="", help="also write one Markdown file per trial")
     parser.add_argument("--indent", type=int, default=1, help="JSON indent (0 for compact)")
     args = parser.parse_args()
 
@@ -312,10 +278,6 @@ def main():
                   indent=args.indent or None, sort_keys=True)
         handle.write("\n")
     print(f"wrote {len(records)} trials to {args.out}")
-
-    if args.markdown_out:
-        count = write_markdown(records, args.markdown_out)
-        print(f"wrote {count} Markdown files to {args.markdown_out}")
 
 
 if __name__ == "__main__":

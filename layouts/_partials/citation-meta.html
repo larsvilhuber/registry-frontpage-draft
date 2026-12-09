@@ -10,6 +10,14 @@
       affiliations and no email addresses.
     - Dublin Core is deliberately not emitted; Scholar prefers citation_* and
       mixing schemes invites mis-parsing.
+    - One item type only.  citation_journal_title presents the registry as a
+      serial; the citation_technical_report_* tags that used to sit alongside
+      it described the same record as a report, and no other registry sends
+      them (OSF Registries sends title/author/date/publisher/public_url only;
+      ClinicalTrials.gov, ISRCTN and RIDIE send no citation_* tags at all).
+      See DEPLOYMENT-GUIDE.md for the open item-type question.
+    - citation_doi is the trial-level DOI, which is stable across revisions;
+      the version DOI is shown in the page body.
   Changes here take 6-9 months to show up in Scholar, so treat this as stable.
 */}}
 {{ $trial := .Params.trial }}
@@ -21,9 +29,9 @@
   <meta name="citation_publication_date" content="{{ replace .registered "-" "/" }}">
   <meta name="citation_online_date" content="{{ replace .registered "-" "/" }}">
   <meta name="citation_journal_title" content="{{ site.Params.registryName }}">
-  <meta name="citation_technical_report_number" content="{{ .rct_id }}">
-  <meta name="citation_technical_report_institution" content="{{ site.Params.registryName }}">
-  {{ with .doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+  {{ with site.Params.issn }}<meta name="citation_issn" content="{{ . }}">{{ end }}
+  <meta name="citation_publisher" content="{{ site.Params.publisherName }}">
+  {{ with or $.Params.concept_doi .doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
   <meta name="citation_abstract_html_url" content="{{ $.Permalink }}">
   <meta name="citation_public_url" content="{{ $.Permalink }}">
   {{ with .language }}<meta name="citation_language" content="{{ . }}">{{ end }}

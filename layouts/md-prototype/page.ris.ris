@@ -1,1 +1,0 @@
-{{- partial "citation-ris.txt" .Params.trial -}}

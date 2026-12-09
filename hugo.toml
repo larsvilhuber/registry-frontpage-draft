@@ -7,10 +7,21 @@ enableRobotsTXT = true
 ignoreFiles = ['^_trials/', '^_data/', '^_includes/', '^_layouts/']
 
 [params]
+  # Demonstration site: keep every page out of search indexes so this copy can
+  # never become Scholar's primary version of a registration.  robots.txt still
+  # allows crawling on purpose -- a crawler must fetch a page to see noindex.
+  # Set to false (or remove) on a production deployment.
+  noindex = true
   description = "An alternate, static view onto the AEA RCT Registry."
   disclaimer = "Not an official site."
   # Used for the citation_journal_title meta tag Google Scholar reads.
   registryName = "AEA RCT Registry"
+  # citation_publisher.  The publisher, not the registry: OSF Registries, the
+  # one other registration platform that emits Scholar tags, sends this too.
+  publisherName = "American Economic Association"
+  # citation_issn / JSON-LD issn: emitted only when set.  The registry has no
+  # ISSN yet; obtaining one is a deployment step (DEPLOYMENT-GUIDE.md).
+  # issn = "XXXX-XXXX"
   registryURL = "https://www.socialscienceregistry.org"
   # Shown on trial pages so readers can reach the authoritative record.
   canonicalNote = "The authoritative record for each registration is held by the AEA RCT Registry."
@@ -66,6 +77,3 @@ ignoreFiles = ['^_trials/', '^_data/', '^_includes/', '^_layouts/']
     isHTML = false
     notAlternative = true
 
-[sitemap]
-  changefreq = "monthly"
-  priority = 0.5

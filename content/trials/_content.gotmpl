@@ -10,6 +10,13 @@
   {{/* Scholar mis-parses records missing title/author/year, so skip rather
        than publish an unindexable page. */}}
   {{ if and $title .authors .year }}
+    {{/* The export carries the DOI of the latest *version*
+         (10.1257/rct.<n>-<v>.<r>).  Crossref also registers a trial-level DOI,
+         10.1257/rct.<n>, recorded there as the "is-version-of" parent, which
+         stays the same across revisions.  That is the identifier for Scholar
+         and other indexes; the version DOI is still shown on the page. */}}
+    {{ $conceptDOI := "" }}
+    {{ with .doi }}{{ $conceptDOI = replaceRE `^(10\.1257/rct\.[0-9]+)-[0-9.]+$` "$1" . }}{{ end }}
     {{ $.AddPage (dict
       "path"    .number
       "title"   $title
@@ -22,6 +29,7 @@
         "trial"     .
         "rct_id"    .rct_id
         "doi"       .doi
+        "concept_doi" $conceptDOI
         "status"    .status
         "keywords"  .keywords
         "countries" .countries
