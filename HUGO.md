@@ -219,6 +219,39 @@ found while building that bear on it:
   trial number in context) in full text, from sources that index full text.
   The trial-level DOI `10.1257/rct.<n>` is the right key on the DOI side.
 
+### Candidate data sources (checked 2026-12-09)
+
+- **OpenAlex** has the registrations as works of type `study-registration`
+  under the source "AEA Randomized Controlled Trials" (12,545 works, no
+  ISSN). The trial-level and version DOIs resolve to the same work; titles can
+  be stale (trial 5 carries an earlier version's title).
+- **OpenAlex `cited_by` for registrations is unreliable.** 1,294 registrations
+  have at least one citation, but many are title collisions: the 12 works
+  "citing" `rct.28` (*The Oregon Health Insurance Experiment*) are
+  econometrics and health papers that cite the published QJE paper with the
+  same title. The graph also *misses* real mentions: a Nature Communications
+  paper naming AEARCTR-0004090 and a Scientific Reports paper naming
+  AEARCTR-0006523 are not linked to those registrations (cited_by 0 and 1).
+- **OpenAlex full-text search finds mentions by ID.**
+  `filter=fulltext.search:AEARCTR,type:!study-registration` returns 2,177
+  works (1,011 articles, 597 reports, many NBER; 435 preprints; 75
+  dissertations; all but 17 open access). "AEA RCT Registry" returns another
+  1,913. An exact-ID search (`fulltext.search:"AEARCTR-0004090"`) returned
+  exactly the paper whose PDF contains it, for both IDs tested. Coverage has
+  gaps: AEARCTR-0000026, which Scholar finds in an NBER paper, returns nothing.
+  The API asks for an API key; unauthenticated use shares a small daily budget.
+- **Europe PMC** full-text search: 392 hits for "AEARCTR", and the exact-ID test
+  worked. Free and open; covers the health and medical side.
+- **Dimensions**: not tested (API needs a licence). Probably broader
+  full-text coverage, including paywalled papers, but its licence may restrict
+  showing results on a public site.
+- **Semantic Scholar** snippet search exists but was rate-limited without a
+  key; not tested.
+- **Google Scholar**: no API, and its terms forbid scraping. Not usable.
+
+The mentions pipeline is being built in a separate repository; this site will
+consume its output as `data/citations.json`.
+
 ## Licence notice
 
 Every page footer carries a CC BY-NC 4.0 notice with the badge recovered from
