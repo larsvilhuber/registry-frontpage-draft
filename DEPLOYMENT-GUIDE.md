@@ -137,9 +137,31 @@ Consequences:
   for registrations: no registry examined here demonstrates it.
 - The inclusion request (section 6) should therefore explicitly ask whether
   Scholar will index registrations. Do not assume it will.
-- Baseline before any change: check how existing AEA registrations show up in
-  Scholar today, for example as `[CITATION]`-only entries built from papers that
-  cite them. Then compare after launch.
+
+**Baseline for AEA registrations (2026-12-09).** Five AEA trials were searched
+by title in Scholar (AEARCTR-0000005, -0000026, -0000027, -0000028, -0000037):
+
+- **No registration has its own Scholar record**, not even a `[CITATION]`
+  entry. There is nothing to lose and nothing existing to conflict with.
+- **Trials are mentioned in the full text of indexed papers.** The trial ID
+  shows up in Scholar's result snippets. For AEARCTR-0000026 (Casey, Sierra
+  Leone), the hit is the NBER paper, with the registry mention highlighted.
+  Papers name a trial in the text or a footnote rather than citing the
+  registration in their reference list. If they did, Scholar would build
+  `[CITATION]` entries from those references.
+- **Title collisions.** Many registrations share their title with the paper
+  that reports results (Casey; Finkelstein's Oregon Health Insurance
+  Experiment). Scholar groups versions largely by title and authors, so an
+  indexed registration could be merged into the paper's cluster, or the
+  reverse. Scholar offers no way to prevent this. Raise it in the inclusion
+  request, and watch for it after launch.
+
+What helps independently of indexing:
+
+- [ ] Encourage authors (AEA journal policy, registry guidance, the "How to
+      cite" box on every page) to cite the registration **in the reference
+      list**, with its trial-level DOI, not only by ID in the text. This
+      is what creates citation records in Scholar and in DOI-based indexes.
 
 Decisions needed:
 

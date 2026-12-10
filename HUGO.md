@@ -211,6 +211,13 @@ found while building that bear on it:
   the registry, not incoming citations, but they are the most obvious seed for
   reconciliation: resolving those URLs to DOIs gives a starting set of
   trial↔paper pairs to validate any matching approach against.
+- A Scholar spot check (DEPLOYMENT-GUIDE.md, section 4) found trials
+  mentioned **by trial ID in the text** of papers (`AEARCTR-0000026` in an NBER
+  paper), not cited in reference lists. A citations dataset built only from
+  DOI-to-DOI reference links (OpenCitations, Crossref references) will miss
+  most of these. The linkage should also match `AEARCTR-\d{7}` (and the bare
+  trial number in context) in full text, from sources that index full text.
+  The trial-level DOI `10.1257/rct.<n>` is the right key on the DOI side.
 
 ## Licence notice
 
