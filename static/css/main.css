@@ -124,3 +124,11 @@ details.how-to-cite p { margin: .6rem 0 0; }
   .trial-toc-fixed a { color: var(--fg); text-decoration: none; }
   .trial-toc-fixed a:hover { color: var(--accent); text-decoration: underline; }
 }
+
+/* Proof-of-concept warning (site.Params.pocBanner). */
+.poc-banner {
+  background: #b00020; color: #fff; font-weight: 700; text-align: center;
+  padding: .75rem 0; border-bottom: 4px solid #6d0014;
+}
+.poc-banner .wrapper { max-width: none; }
+.poc-banner a { color: #fff; text-decoration: underline; }
