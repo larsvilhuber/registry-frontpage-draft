@@ -116,16 +116,39 @@ Notes:
   Crossref type and the Scholar presentation can therefore be decided
   separately.
 
+**Scholar check of OSF (2026-12-09).** None of 10 OSF pre-registrations,
+searched by exact title, appeared in Google Scholar. They were registered
+2016–2022 with an Economics subject (`osf.io/m8tsy`, `ntphj`, `d5p3s`, `ucwm3`,
+`8jb7s`, `f625r`, `2nuwz`, `62vbz`, `7k5hs`, `u87me`). Their pages do carry
+`citation_title`, `_author`, `_publication_date`, `_publisher` and
+`_public_url`.
+
+Ten is a small sample, but the result is consistent: **page tags alone, with
+publisher only and no venue, did not get registrations indexed.** OSF is a site
+Scholar crawls (OSF-hosted preprints are commonly found in Scholar), so the
+likely difference is how the items are presented, not the platform. That is
+an inference, not something Scholar has stated.
+
+Consequences:
+
+- OSF's tag set is not a model to copy.
+- The serial presentation (journal title, publisher, ISSN, a site that looks
+  and is organised like a journal) is the remaining route. It is **unproven**
+  for registrations: no registry examined here demonstrates it.
+- The inclusion request (section 6) should therefore explicitly ask whether
+  Scholar will index registrations. Do not assume it will.
+- Baseline before any change: check how existing AEA registrations show up in
+  Scholar today, for example as `[CITATION]`-only entries built from papers that
+  cite them. Then compare after launch.
+
 Decisions needed:
 
 - [ ] **Scholar presentation.** This demo presents each trial as an item in a
       serial: `citation_journal_title` plus `citation_publisher`, and
       `citation_issn` once one exists. That is what makes the registry appear
-      as a venue in Scholar. The alternative is OSF's model: publisher only, no
-      journal title, so items appear as stand-alone documents. Whether OSF
-      registrations actually appear in Scholar has **not** been checked. Search
-      Scholar by hand for a few OSF registration titles before deciding;
-      Scholar blocks automated queries.
+      as a venue in Scholar. The alternative, OSF's model (publisher only, no
+      journal title), did not get any of the 10 OSF registrations checked into
+      Scholar (see above).
 - [ ] **Crossref type.** Keep `dataset` (consistent with ISRCTN). Ask Crossref
       whether a registration type or a `posted-content` subtype is planned, and
       pick it up if one appears.
