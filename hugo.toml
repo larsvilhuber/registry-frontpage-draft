@@ -14,6 +14,9 @@ ignoreFiles = ['^_trials/', '^_data/', '^_includes/', '^_layouts/']
   noindex = true
   description = "An alternate, static view onto the AEA RCT Registry."
   disclaimer = "Not an official site."
+  # Red banner across the top of every page.  Remove (or set to "") once the
+  # site is no longer a proof of concept.
+  pocBanner = "PROOF OF CONCEPT ONLY. This site is a technical demonstration. Its content may be incomplete, outdated, or wrong. Do not use, cite, or link to it for any purpose. The authoritative source is the AEA RCT Registry:"
   # Used for the citation_journal_title meta tag Google Scholar reads.
   registryName = "AEA RCT Registry"
   # citation_publisher.  The publisher, not the registry: OSF Registries, the

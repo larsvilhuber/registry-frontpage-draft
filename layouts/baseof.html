@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   </head>
   <body>
+    {{ with site.Params.pocBanner }}
+      <div class="poc-banner" role="alert"><div class="wrapper">{{ . }}{{ with site.Params.registryURL }} <a href="{{ . }}">{{ . }}</a>{{ end }}</div></div>
+    {{ end }}
     {{ partial "header.html" . }}
     <main class="wrapper">
       {{ block "main" . }}{{ end }}
