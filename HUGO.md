@@ -208,7 +208,9 @@ For a preview, make `export/citations.min.json` from the sibling
 `data/registry_mentions.json`. That path is ignored by Git. Build with Hugo
 0.148.2 extended in an Ubuntu 24.04 container to match the Pages workflow.
 Hugo joins the snapshot's `trials` map to the export's unpadded `number` field.
-The snapshot supplies the publication links and date.
+The snapshot supplies publication links, the date, and each work’s match
+confidence. The panel displays works with confidence at or above
+`params.mentionsMinConfidence` in `hugo.toml` (0.90 by default).
 
 On each Pages build, the workflow downloads the full committed export from
 `registry-mentions` on `main` when `REGISTRY_MENTIONS_TOKEN` is set. Create a

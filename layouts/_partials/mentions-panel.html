@@ -1,14 +1,16 @@
 {{- $snapshot := .snapshot -}}
+{{- $minConfidence := float site.Params.mentionsMinConfidence -}}
 {{- $works := slice -}}
 {{- with $snapshot.trials -}}
   {{- with index . (string $.trial.number) -}}
-    {{- $works = .works -}}
+    {{- $works = where .works "confidence" "ge" $minConfidence -}}
   {{- end -}}
 {{- end -}}
 <aside class="registry-addon-panel" id="research-mentions" data-addon-content="mentions" aria-labelledby="research-mentions-heading" hidden>
   <p class="registry-addon-source">External data · registry-mentions pilot</p>
   <h2 id="research-mentions-heading">Research mentions</h2>
   <p>Links compiled from paper references, full-text mentions and Registry-listed papers.</p>
+  <p class="muted">Minimum match confidence {{ printf "%.2f" $minConfidence }}.</p>
   {{ if $works }}<p class="muted">Work links open in a new tab or window.</p>{{ end }}
   {{ with $snapshot.generated_at }}
     <p class="muted">Snapshot from <time datetime="{{ . }}">{{ time.Format "January 2, 2006" . }}</time>.</p>
@@ -27,6 +29,6 @@
       {{ end }}
     </ol>
   {{ else }}
-    <p>No mentions were found for this registration in the pilot snapshot.</p>
+    <p>No mentions in this snapshot meet the display threshold.</p>
   {{ end }}
 </aside>
