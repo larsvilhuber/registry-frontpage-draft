@@ -102,7 +102,9 @@
     <section class="keywords" id="keywords">
       <h2>Keywords</h2>
       <ul class="taglist">
-        {{ range . }}<li><a href="{{ (printf "keywords/%s/" (urlize .)) | relURL }}">{{ . }}</a></li>{{ end }}
+        {{ range . }}
+          <li>{{ if in $.Params.keywords . }}<a href="{{ (printf "keywords/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ else }}<span>{{ . }}</span>{{ end }}</li>
+        {{ end }}
       </ul>
     </section>
   {{ end }}
