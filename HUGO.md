@@ -208,8 +208,19 @@ For a preview, make `export/citations.min.json` from the sibling
 `data/registry_mentions.json`. That path is ignored by Git. Build with Hugo
 0.148.2 extended in an Ubuntu 24.04 container to match the Pages workflow.
 Hugo joins the snapshot's `trials` map to the export's unpadded `number` field.
-The snapshot supplies the publication links and date. The normal Pages workflow
-builds without the snapshot.
+The snapshot supplies the publication links and date.
+
+On each Pages build, the workflow downloads the full committed export from
+`registry-mentions` on `main` when `REGISTRY_MENTIONS_TOKEN` is set. Create a
+fine-grained PAT scoped to `larsvilhuber/registry-mentions` with **Contents**
+set to **Read-only**, then store it as an Actions repository secret named
+`REGISTRY_MENTIONS_TOKEN` in `registry-frontpage-draft`. Without the secret,
+the workflow builds the Registry-only site.
+
+The Pages site is public. Enabling this integration includes harvested work
+metadata in the generated registration HTML, including while the panel is
+collapsed. The source export and the harvest database stay in the source
+repository.
 
 ### Candidate data sources (checked 2026-12-09)
 

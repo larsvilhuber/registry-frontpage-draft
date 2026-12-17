@@ -7,5 +7,5 @@
 # Only the small sample in data/trials.json is version-controlled.
 /exports/
 
-# Local registry-mentions snapshot for the display add-on.
+# Downloaded registry-mentions snapshot for the display add-on.
 /data/registry_mentions.json

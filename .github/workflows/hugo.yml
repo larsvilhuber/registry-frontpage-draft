@@ -59,6 +59,22 @@ jobs:
       - name: Build the trial data
         run: python3 bin/export_hugo_data.py --indent 0
 
+      - name: Fetch the registry-mentions export
+        env:
+          GH_TOKEN: ${{ secrets.REGISTRY_MENTIONS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::REGISTRY_MENTIONS_TOKEN is unset. Building without research mentions."
+            exit 0
+          fi
+          snapshot=$(mktemp "$RUNNER_TEMP/registry-mentions.XXXXXX")
+          trap 'rm -f "$snapshot"' EXIT
+          gh api --method GET \
+            -H 'Accept: application/vnd.github.raw+json' \
+            'repos/larsvilhuber/registry-mentions/contents/export/citations.min.json?ref=main' \
+            > "$snapshot"
+          mv "$snapshot" data/registry_mentions.json
+
       - name: Build the site
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
