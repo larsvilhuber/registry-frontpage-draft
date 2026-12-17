@@ -1,5 +1,6 @@
 {{ define "main" }}
   <div class="registry-trial-page">
+    {{ partial "trial-toc.html" .Params.trial }}
     {{ with partial "mentions-snapshot.html" . }}
       <div class="registry-addon-rail">
         {{ partial "mentions-panel.html" (dict "snapshot" . "trial" $.Params.trial) }}

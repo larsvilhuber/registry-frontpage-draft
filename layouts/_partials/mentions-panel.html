@@ -9,6 +9,7 @@
   <p class="registry-addon-source">External data · registry-mentions pilot</p>
   <h2 id="research-mentions-heading">Research mentions</h2>
   <p>Links compiled from paper references, full-text mentions and Registry-listed papers.</p>
+  {{ if $works }}<p class="muted">Work links open in a new tab or window.</p>{{ end }}
   {{ with $snapshot.generated_at }}
     <p class="muted">Snapshot from <time datetime="{{ . }}">{{ time.Format "January 2, 2006" . }}</time>.</p>
   {{ end }}
@@ -17,7 +18,7 @@
       {{ range . }}
         {{ $title := or .title .doi "Untitled work" }}
         <li>
-          {{ if and .url (findRE "^https?://" .url) }}<a href="{{ .url }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}
+          {{ if and .url (findRE "^https?://" .url) }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}
           {{ if or .authors .year .venue }}
             <div>{{ with .authors }}{{ delimit . ", " }}{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .venue }} · {{ . }}{{ end }}</div>
           {{ end }}

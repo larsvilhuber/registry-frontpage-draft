@@ -67,7 +67,7 @@ default is meant for trial records; a doc page has no citation to export.
 **Header nav.** Adding the four doc pages brought the nav to seven links,
 too many to sit comfortably next to the site title under ~48rem/768px. Below
 that width it collapses into a `<details class="site-nav-toggle">` "Menu"
-instead of wrapping mid-row. Same no-JS pattern as `trial-toc-fixed`/
+instead of wrapping mid-row. Same no-JS pattern as `trial-toc-sidebar`/
 `trial-toc-mobile`: both markups are always in the DOM
 (`layouts/_partials/header.html`, sharing one link list from
 `layouts/_partials/nav-links.html`), `static/css/main.css` toggles which is
@@ -259,13 +259,13 @@ notice is new, not a restoration of previous wording.
 
 ## Page layout: navigation, citing, and reference-manager export
 
-**"On this page" navigation.** A trial page's sections are listed in a sidebar
-fixed to the left of the article on wide viewports (from 84rem/~1344px, where
-there is room beside the centered 54rem content column), or in a collapsed
-`<details>` just under the title otherwise. Both markups are always in the
-DOM -- `layouts/_partials/trial-toc.html` renders both, `static/css/main.css`
-switches which is visible by media query -- so this needs no JavaScript and
-degrades correctly with it off.
+**"On this page" navigation.** From 72rem (1152 CSS pixels at the default font
+size), the section list sits to the left of the registration, including when
+the right-hand add-on column is open. Below that width it becomes a disclosure
+above the record. The right-hand column fits from 60rem up. At smaller widths
+the panels stack above the record. The full layout grows to 104rem, with a
+separate 76ch limit for long registration paragraphs. The navigation works
+without JavaScript.
 
 **"How to cite" moved to the top**, directly under the title, as a `<details
 open>` block so it is collapsible but visible by default. It now also links a

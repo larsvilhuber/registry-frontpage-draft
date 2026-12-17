@@ -27,7 +27,7 @@
       <div class="poc-banner" role="alert"><div class="wrapper">{{ . }}{{ with site.Params.registryURL }} <a href="{{ . }}">{{ . }}</a>{{ end }}</div></div>
     {{ end }}
     {{ partial "header.html" . }}
-    <main class="wrapper">
+    <main class="wrapper{{ if .Params.trial }} trial-page-wrapper{{ end }}">
       {{ block "main" . }}{{ end }}
     </main>
     {{ if $mentionsSnapshot }}{{ partial "addon-controls.html" . }}{{ end }}

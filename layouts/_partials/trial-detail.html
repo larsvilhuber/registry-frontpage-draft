@@ -1,6 +1,5 @@
 {{/* Body of a single registration page (content adapter: content/trials/). */}}
 {{ $t := .Params.trial }}
-{{ partial "trial-toc.html" $t }}
 {{ partial "coins.html" $t }}
 {{/* Structured data for general search is in <head> as JSON-LD
      (_partials/jsonld.html), not as microdata here. */}}
