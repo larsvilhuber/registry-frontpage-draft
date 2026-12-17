@@ -1,0 +1,31 @@
+{{- $snapshot := .snapshot -}}
+{{- $works := slice -}}
+{{- with $snapshot.trials -}}
+  {{- with index . (string $.trial.number) -}}
+    {{- $works = .works -}}
+  {{- end -}}
+{{- end -}}
+<aside class="registry-addon-panel" id="research-mentions" data-addon-content="mentions" aria-labelledby="research-mentions-heading" hidden>
+  <p class="registry-addon-source">External data · registry-mentions pilot</p>
+  <h2 id="research-mentions-heading">Research mentions</h2>
+  <p>Links compiled from paper references, full-text mentions and Registry-listed papers.</p>
+  {{ with $snapshot.generated_at }}
+    <p class="muted">Snapshot from <time datetime="{{ . }}">{{ time.Format "January 2, 2006" . }}</time>.</p>
+  {{ end }}
+  {{ with $works }}
+    <ol class="citation-list">
+      {{ range . }}
+        {{ $title := or .title .doi "Untitled work" }}
+        <li>
+          {{ if and .url (findRE "^https?://" .url) }}<a href="{{ .url }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}
+          {{ if or .authors .year .venue }}
+            <div>{{ with .authors }}{{ delimit . ", " }}{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .venue }} · {{ . }}{{ end }}</div>
+          {{ end }}
+          {{ if in .mention_types "registry_link" }}<div class="muted">Listed by the Registry</div>{{ end }}
+        </li>
+      {{ end }}
+    </ol>
+  {{ else }}
+    <p>No mentions were found for this registration in the pilot snapshot.</p>
+  {{ end }}
+</aside>

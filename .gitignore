@@ -6,3 +6,6 @@
 # Registry CSV export, downloaded at build time by bin/download_data.py.
 # Only the small sample in data/trials.json is version-controlled.
 /exports/
+
+# Local registry-mentions snapshot for the display add-on.
+/data/registry_mentions.json

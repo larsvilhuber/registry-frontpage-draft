@@ -1,3 +1,6 @@
 {{ define "main" }}
   {{ partial "trial-detail.html" . }}
+  {{ with partial "mentions-snapshot.html" . }}
+    {{ partial "mentions-panel.html" (dict "snapshot" . "trial" $.Params.trial) }}
+  {{ end }}
 {{ end }}

@@ -1,0 +1,9 @@
+{{- $snapshot := false -}}
+{{- with index site.Data "registry_mentions" -}}
+  {{- if and (eq .schema_version "1.0") (eq .registry "aearctr") -}}
+    {{- $snapshot = . -}}
+  {{- else -}}
+    {{- errorf "data/registry_mentions.json must be an AEA RCT Registry mentions export (schema 1.0)" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $snapshot -}}

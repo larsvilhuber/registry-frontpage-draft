@@ -33,5 +33,8 @@
     {{/* Deferred: the filter is an enhancement over the static table, so it must
          never block rendering of the crawlable list. */}}
     <script src="{{ "js/search.js" | relURL }}" defer></script>
+    {{ if and (or .IsHome .Params.trial) (partial "mentions-snapshot.html" .) }}
+      <script src="{{ "js/addons.js" | relURL }}" defer></script>
+    {{ end }}
   </body>
 </html>

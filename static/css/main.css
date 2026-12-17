@@ -132,3 +132,21 @@ details.how-to-cite p { margin: .6rem 0 0; }
 }
 .poc-banner .wrapper { max-width: none; }
 .poc-banner a { color: #fff; text-decoration: underline; }
+
+.registry-addons,
+.registry-addon-panel {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: #edf6f3;
+  border: 1px solid #a6c7ba;
+  border-left: .3rem solid #286453;
+  border-radius: .25rem;
+  overflow-wrap: anywhere;
+}
+.registry-addons h2,
+.registry-addon-panel h2 { margin: 0 0 .5rem; border: 0; padding: 0; }
+.registry-addons p,
+.registry-addon-panel p { margin: .5rem 0; }
+.registry-addon-option { display: inline-flex; align-items: center; gap: .5rem; min-height: 2rem; font-weight: 600; cursor: pointer; }
+.registry-addon-option input { width: 1.15em; height: 1.15em; accent-color: #286453; }
+.registry-addon-panel .registry-addon-source { margin-top: 0; color: #245b4c; font-weight: 600; font-size: .9rem; }

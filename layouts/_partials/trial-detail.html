@@ -85,8 +85,7 @@
 
   {{ with $t.papers }}
     {{/* Papers the registry itself records as arising from this trial. These
-         are part of the database record -- distinct from the incoming
-         citations below, which come from the separate citations process. */}}
+         are part of the database record. */}}
     <section id="papers">
       <h2>Papers from this trial</h2>
       <ol class="citation-list">
@@ -99,8 +98,6 @@
       </ol>
     </section>
   {{ end }}
-
-  {{ partial "cited-by.html" $t }}
 
   {{ with $t.keywords }}
     <section class="keywords" id="keywords">
