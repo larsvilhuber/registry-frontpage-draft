@@ -74,11 +74,14 @@ jobs:
             'repos/larsvilhuber/registry-mentions/contents/export/citations.min.json?ref=main' \
             > "$snapshot"
           mv "$snapshot" data/registry_mentions.json
+          echo "Registry mentions export downloaded."
 
       - name: Build the site
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
       - uses: actions/upload-pages-artifact@v5
+        # Draft runs exercise the private export without attaching rendered metadata.
+        if: github.ref == 'refs/heads/main'
         with:
           path: ./public
 
