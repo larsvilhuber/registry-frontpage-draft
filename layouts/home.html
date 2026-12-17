@@ -7,16 +7,6 @@
   {{/* The landing page renders only the most recent records.  Dumping all ~10k
        rows here is what made the old index slow; the full list is paginated at
        /trials/ and searchable through the filter above it. */}}
-  {{ with partial "mentions-snapshot.html" . }}
-    <section class="registry-addons" aria-labelledby="registry-addons-heading" hidden>
-      <h2 id="registry-addons-heading">Display add-ons</h2>
-      <label class="registry-addon-option">
-        <input type="checkbox" data-addon-toggle="mentions" aria-describedby="mentions-description">
-        Show research mentions
-      </label>
-      <p id="mentions-description">Show links from the registry-mentions pilot at the bottom of registration pages.</p>
-    </section>
-  {{ end }}
   {{ partial "trial-search.html" . }}
   <div class="trial-browse">
     <h2>Recently registered</h2>

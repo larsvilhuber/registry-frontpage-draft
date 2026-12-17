@@ -26,13 +26,13 @@
     <ul>
       {{ range $links }}<li><a href="#{{ .id }}">{{ .label }}</a></li>{{ end }}
       {{ if $hasMentions }}<li data-addon-content="mentions" hidden><a href="#research-mentions">Research mentions</a></li>{{ end }}
+      {{ if $hasMentions }}<li data-addon-content="replication" hidden><a href="#replication-packages">Replication packages</a></li>{{ end }}
     </ul>
   </details>
   <div class="trial-toc-fixed">
     <p class="trial-toc-heading">On this page</p>
     <ul>
       {{ range $links }}<li><a href="#{{ .id }}">{{ .label }}</a></li>{{ end }}
-      {{ if $hasMentions }}<li data-addon-content="mentions" hidden><a href="#research-mentions">Research mentions</a></li>{{ end }}
     </ul>
   </div>
 </nav>

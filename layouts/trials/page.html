@@ -1,6 +1,17 @@
 {{ define "main" }}
-  {{ partial "trial-detail.html" . }}
-  {{ with partial "mentions-snapshot.html" . }}
-    {{ partial "mentions-panel.html" (dict "snapshot" . "trial" $.Params.trial) }}
-  {{ end }}
+  <div class="registry-trial-page">
+    {{ with partial "mentions-snapshot.html" . }}
+      <div class="registry-addon-rail">
+        {{ partial "mentions-panel.html" (dict "snapshot" . "trial" $.Params.trial) }}
+        <aside class="registry-addon-panel" id="replication-packages" data-addon-content="replication" aria-labelledby="replication-packages-heading" hidden>
+          <p class="registry-addon-source">Example add-on</p>
+          <h2 id="replication-packages-heading">Replication packages</h2>
+          <p>Links to external packages could appear here.</p>
+        </aside>
+      </div>
+    {{ end }}
+    <div class="registry-trial-record">
+      {{ partial "trial-detail.html" . }}
+    </div>
+  </div>
 {{ end }}

@@ -194,10 +194,12 @@ lazy fetch, filtering, ID lookup, restore-on-clear, and the no-JS fallback
 
 ## Research mentions add-on
 
-The home page offers a **Show research mentions** checkbox when the build has a
-registry-mentions snapshot. It starts off and remembers the choice in this
-browser. With the checkbox on, a labeled panel at the bottom of each registration
-shows harvested links or a message when the snapshot has no matching works.
+The floating **Display add-ons** bar appears on every page when the build has a
+registry-mentions snapshot. Both checkboxes start off, and the bar remembers the
+choices in this browser. On wider screens, enabling **Research mentions** adds a
+panel to the right of the registration. On narrow screens, the panel appears
+above the record. The panel shows harvested links or a message when the snapshot
+has no matching works. **Replication packages (demo)** shows a second example panel.
 Registry-listed papers also appear in the registration's own **Papers from this
 trial** section when present in the Registry data.
 

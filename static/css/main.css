@@ -133,9 +133,38 @@ details.how-to-cite p { margin: .6rem 0 0; }
 .poc-banner .wrapper { max-width: none; }
 .poc-banner a { color: #fff; text-decoration: underline; }
 
-.registry-addons,
+/* The bar follows the viewport until it reaches its place above the footer. */
+.registry-addons {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: #f2f8f6;
+  border-top: 1px solid #a6c7ba;
+  box-shadow: 0 -.2rem .75rem #203a2914;
+}
+.registry-addon-controls {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+}
+.registry-addon-controls-heading { font-weight: 700; color: #245b4c; }
+.registry-addon-option {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.25rem;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.registry-addon-option input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #286453; }
+
+.registry-addon-rail:not(:has(> :not([hidden]))) { display: none; }
+.registry-trial-record { min-width: 0; overflow-wrap: anywhere; }
 .registry-addon-panel {
-  margin: 1.5rem 0;
+  margin-block: 1.5rem 1rem;
   padding: 1rem 1.25rem;
   background: #edf6f3;
   border: 1px solid #a6c7ba;
@@ -143,10 +172,26 @@ details.how-to-cite p { margin: .6rem 0 0; }
   border-radius: .25rem;
   overflow-wrap: anywhere;
 }
-.registry-addons h2,
+.registry-addon-panel + .registry-addon-panel { margin-top: 1rem; }
 .registry-addon-panel h2 { margin: 0 0 .5rem; border: 0; padding: 0; }
-.registry-addons p,
 .registry-addon-panel p { margin: .5rem 0; }
-.registry-addon-option { display: inline-flex; align-items: center; gap: .5rem; min-height: 2rem; font-weight: 600; cursor: pointer; }
-.registry-addon-option input { width: 1.15em; height: 1.15em; accent-color: #286453; }
 .registry-addon-panel .registry-addon-source { margin-top: 0; color: #245b4c; font-weight: 600; font-size: .9rem; }
+
+@media (min-width: 60rem) {
+  main:has(.registry-addon-rail > :not([hidden])) { max-width: 73rem; }
+  .registry-trial-page:has(.registry-addon-rail > :not([hidden])) {
+    display: grid;
+    grid-template: "record addons" auto / minmax(0, 1fr) minmax(17rem, 32%);
+    column-gap: 1.75rem;
+  }
+  .registry-trial-record { grid-area: record; }
+  .registry-addon-rail { grid-area: addons; min-width: 0; }
+  /* The expanded record uses the space normally reserved for the fixed left TOC. */
+  .registry-trial-page:has(.registry-addon-rail > :not([hidden])) .trial-toc-fixed { display: none; }
+  .registry-trial-page:has(.registry-addon-rail > :not([hidden])) .trial-toc-mobile { display: block; }
+}
+
+@media (max-width: 30rem) {
+  .registry-addon-controls { column-gap: 1rem; }
+  .registry-addon-controls-heading { flex-basis: 100%; }
+}
