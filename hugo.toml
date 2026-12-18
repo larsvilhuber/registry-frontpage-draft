@@ -13,8 +13,6 @@ ignoreFiles = ['^_trials/', '^_data/', '^_includes/', '^_layouts/']
   # Set to false (or remove) on a production deployment.
   noindex = true
   description = "An alternate, static view onto the AEA RCT Registry."
-  # Minimum confidence for a work to appear in the research mentions panel.
-  mentionsMinConfidence = 0.90
   disclaimer = "Not an official site."
   # Red banner across the top of every page.  Remove (or set to "") once the
   # site is no longer a proof of concept.

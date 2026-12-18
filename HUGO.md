@@ -198,8 +198,8 @@ The floating **Display add-ons** bar appears on every page when the build has a
 registry-mentions snapshot. Both checkboxes start off, and the bar remembers the
 choices in this browser. On wider screens, enabling **Research mentions** adds a
 panel to the right of the registration. On narrow screens, the panel appears
-above the record. The panel shows harvested links or a message when the snapshot
-has no matching works. **Replication packages (demo)** shows a second example panel.
+above the record. **OpenAlex suggests** opens a separate panel of unverified
+reference leads.
 Registry-listed papers also appear in the registration's own **Papers from this
 trial** section when present in the Registry data.
 
@@ -208,9 +208,14 @@ For a preview, make `export/citations.min.json` from the sibling
 `data/registry_mentions.json`. That path is ignored by Git. Build with Hugo
 0.148.2 extended in an Ubuntu 24.04 container to match the Pages workflow.
 Hugo joins the snapshot's `trials` map to the export's unpadded `number` field.
-The snapshot supplies publication links, the date, and each work’s match
-confidence. The panel displays works with confidence at or above
-`params.mentionsMinConfidence` in `hugo.toml` (0.90 by default).
+Research mentions uses the exporter’s `display_state` for each work. AI Accept
+and AI Uncertain are visible, with a question mark for the latter. Visible
+human-reviewed links carry a green check. Hidden decisions are excluded.
+The OpenAlex panel uses `openalex_suggestions`, keyed by the same trial number.
+Earlier snapshots without review states have no assessed links to show.
+
+The OpenAlex icon comes from [OpenAlex GUI](https://github.com/ourresearch/openalex-gui/blob/f3539bf1564a62442bcc1e24e87822e975e8b1cd/public/favicon.svg).
+The green check adapts [Font Awesome Free’s check icon](https://github.com/FortAwesome/Font-Awesome/blob/6.7.2/svgs/solid/check.svg), licensed under CC BY 4.0.
 
 On each Pages build, the workflow downloads the full committed export from
 `registry-mentions` on `main` when `REGISTRY_MENTIONS_TOKEN` is set. Create a

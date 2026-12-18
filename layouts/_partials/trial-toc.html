@@ -14,7 +14,7 @@
 {{- with $t.papers }}{{ $links = $links | append (dict "id" "papers" "label" "Papers from this trial") }}{{ end -}}
 {{- with $t.keywords }}{{ $links = $links | append (dict "id" "keywords" "label" "Keywords") }}{{ end -}}
 {{- if $hasMentions -}}
-  {{- $links = $links | append (dict "id" "research-mentions" "label" "Research mentions" "addon" "mentions") (dict "id" "replication-packages" "label" "Replication packages" "addon" "replication") -}}
+  {{- $links = $links | append (dict "id" "research-mentions" "label" "Research mentions" "addon" "mentions") (dict "id" "openalex-suggestions" "label" "OpenAlex suggests" "addon" "openalex") -}}
 {{- end -}}
 <nav class="trial-toc" aria-label="Sections on this page">
   <details class="trial-toc-mobile">

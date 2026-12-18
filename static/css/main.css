@@ -208,3 +208,38 @@ details.how-to-cite p { margin: .6rem 0 0; }
   .trial-toc-sidebar a { color: var(--fg); text-decoration: none; }
   .trial-toc-sidebar a:hover { color: var(--accent); text-decoration: underline; }
 }
+
+.mention-icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -.1em;
+}
+.mention-uncertain {
+  color: #795214;
+  font-weight: 700;
+  margin-inline-end: .2em;
+}
+.openalex-lead { display: block; }
+.openalex-explanation {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: .15rem;
+  margin-inline-end: .15rem;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  cursor: help;
+}
+.openalex-tooltip {
+  display: none;
+  padding: .5rem;
+  margin-block: .25rem;
+  background: var(--bg);
+  border-radius: .25rem;
+  font-size: .875rem;
+}
+.openalex-lead:has(.openalex-explanation:hover, .openalex-explanation:focus, .openalex-tooltip:hover) .openalex-tooltip {
+  display: block;
+}
