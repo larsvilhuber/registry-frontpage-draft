@@ -22,16 +22,21 @@
     <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
   </head>
   <body>
+    {{ $mentionsSnapshot := partial "mentions-snapshot.html" . }}
     {{ with site.Params.pocBanner }}
       <div class="poc-banner" role="alert"><div class="wrapper">{{ . }}{{ with site.Params.registryURL }} <a href="{{ . }}">{{ . }}</a>{{ end }}</div></div>
     {{ end }}
     {{ partial "header.html" . }}
-    <main class="wrapper">
+    <main class="wrapper{{ if .Params.trial }} trial-page-wrapper{{ end }}">
       {{ block "main" . }}{{ end }}
     </main>
+    {{ if $mentionsSnapshot }}{{ partial "addon-controls.html" . }}{{ end }}
     {{ partial "footer.html" . }}
     {{/* Deferred: the filter is an enhancement over the static table, so it must
          never block rendering of the crawlable list. */}}
     <script src="{{ "js/search.js" | relURL }}" defer></script>
+    {{ if $mentionsSnapshot }}
+      <script src="{{ "js/addons.js" | relURL }}" defer></script>
+    {{ end }}
   </body>
 </html>

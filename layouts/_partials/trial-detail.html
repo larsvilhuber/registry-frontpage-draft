@@ -1,6 +1,5 @@
 {{/* Body of a single registration page (content adapter: content/trials/). */}}
 {{ $t := .Params.trial }}
-{{ partial "trial-toc.html" $t }}
 {{ partial "coins.html" $t }}
 {{/* Structured data for general search is in <head> as JSON-LD
      (_partials/jsonld.html), not as microdata here. */}}
@@ -85,8 +84,7 @@
 
   {{ with $t.papers }}
     {{/* Papers the registry itself records as arising from this trial. These
-         are part of the database record -- distinct from the incoming
-         citations below, which come from the separate citations process. */}}
+         are part of the database record. */}}
     <section id="papers">
       <h2>Papers from this trial</h2>
       <ol class="citation-list">
@@ -100,13 +98,13 @@
     </section>
   {{ end }}
 
-  {{ partial "cited-by.html" $t }}
-
   {{ with $t.keywords }}
     <section class="keywords" id="keywords">
       <h2>Keywords</h2>
       <ul class="taglist">
-        {{ range . }}<li><a href="{{ (printf "keywords/%s/" (urlize .)) | relURL }}">{{ . }}</a></li>{{ end }}
+        {{ range . }}
+          <li>{{ if in $.Params.keywords . }}<a href="{{ (printf "keywords/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ else }}<span>{{ . }}</span>{{ end }}</li>
+        {{ end }}
       </ul>
     </section>
   {{ end }}

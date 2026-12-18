@@ -17,6 +17,14 @@
          and other indexes; the version DOI is still shown on the page. */}}
     {{ $conceptDOI := "" }}
     {{ with .doi }}{{ $conceptDOI = replaceRE `^(10\.1257/rct\.[0-9]+)-[0-9.]+$` "$1" . }}{{ end }}
+    {{/* Some keyword fields contain entire paragraphs. Keep their text in the
+         trial record and omit taxonomy URLs that exceed the filesystem limit. */}}
+    {{ $indexableKeywords := slice }}
+    {{ range .keywords }}
+      {{ if le (len (urlize .)) 255 }}
+        {{ $indexableKeywords = $indexableKeywords | append . }}
+      {{ end }}
+    {{ end }}
     {{ $.AddPage (dict
       "path"    .number
       "title"   $title
@@ -31,7 +39,7 @@
         "doi"       .doi
         "concept_doi" $conceptDOI
         "status"    .status
-        "keywords"  .keywords
+        "keywords"  $indexableKeywords
         "countries" .countries
         "statuses"  (slice .status)
       )

@@ -28,7 +28,7 @@ python3 bin/export_hugo_data.py --limit 25
 | `bin/download_data.py` | Fetch the registry CSV → `exports/trials.csv` (gitignored). |
 | `bin/export_hugo_data.py` | CSV export → `data/trials.json`. Stdlib only, no pandas. |
 | `data/trials.json` | The database export. Source of truth for the build. |
-| `data/citations.json` | **Stubbed** incoming citations, keyed by DOI. |
+| `data/registry_mentions.json` | Optional local registry-mentions snapshot, keyed by trial number. |
 | `content/trials/_content.gotmpl` | Content adapter: one page per registration. |
 | `layouts/_partials/citation-meta.html` | Google Scholar `citation_*` tags. |
 | `layouts/_partials/jsonld.html` | schema.org JSON-LD for general web search. |
@@ -67,7 +67,7 @@ default is meant for trial records; a doc page has no citation to export.
 **Header nav.** Adding the four doc pages brought the nav to seven links,
 too many to sit comfortably next to the site title under ~48rem/768px. Below
 that width it collapses into a `<details class="site-nav-toggle">` "Menu"
-instead of wrapping mid-row. Same no-JS pattern as `trial-toc-fixed`/
+instead of wrapping mid-row. Same no-JS pattern as `trial-toc-sidebar`/
 `trial-toc-mobile`: both markups are always in the DOM
 (`layouts/_partials/header.html`, sharing one link list from
 `layouts/_partials/nav-links.html`), `static/css/main.css` toggles which is
@@ -192,32 +192,37 @@ Verified with a headless browser, with JavaScript both enabled and disabled:
 lazy fetch, filtering, ID lookup, restore-on-clear, and the no-JS fallback
 (50 static rows, hidden search box, intact `citation_*` tags).
 
-## Incoming citations ("cited by")
+## Research mentions add-on
 
-`data/citations.json` is **placeholder data**. Per `CLAUDE.md` the real dataset
-comes from a separate asynchronous process; nothing is fetched from an API at
-build time. The template (`layouts/_partials/cited-by.html`) looks records up by
-DOI and distinguishes "no data yet" from "zero citations".
+The floating **Display add-ons** bar appears on every page when the build has a
+registry-mentions snapshot. Both checkboxes start off, and the bar remembers the
+choices in this browser. On wider screens, enabling **Research mentions** adds a
+panel to the right of the registration. On narrow screens, the panel appears
+above the record. The panel shows harvested links or a message when the snapshot
+has no matching works. **Replication packages (demo)** shows a second example panel.
+Registry-listed papers also appear in the registration's own **Papers from this
+trial** section when present in the Registry data.
 
-The record-to-citation linkage is still the deferred open question. Two things
-found while building that bear on it:
+For a preview, make `export/citations.min.json` from the sibling
+`registry-mentions` checkout available to Hugo as
+`data/registry_mentions.json`. That path is ignored by Git. Build with Hugo
+0.148.2 extended in an Ubuntu 24.04 container to match the Pages workflow.
+Hugo joins the snapshot's `trials` map to the export's unpadded `number` field.
+The snapshot supplies publication links, the date, and each work’s match
+confidence. The panel displays works with confidence at or above
+`params.mentionsMinConfidence` in `hugo.toml` (0.90 by default).
 
-- Every one of the 9,823 records has a DOI (`10.1257/rct.<n>-<v>.<r>`), so DOI
-  is a viable join key — but it encodes a *version*, so the citations dataset
-  must either match the versioned DOI exactly or be keyed on the trial number.
-- The export already contains a `Relevant papers` field for 744 trials (933
-  papers), with free-text citations and, usually, a URL. These are rendered
-  separately as "Papers from this trial". They are *outgoing* links recorded by
-  the registry, not incoming citations, but they are the most obvious seed for
-  reconciliation: resolving those URLs to DOIs gives a starting set of
-  trial↔paper pairs to validate any matching approach against.
-- A Scholar spot check (DEPLOYMENT-GUIDE.md, section 4) found trials
-  mentioned **by trial ID in the text** of papers (`AEARCTR-0000026` in an NBER
-  paper), not cited in reference lists. A citations dataset built only from
-  DOI-to-DOI reference links (OpenCitations, Crossref references) will miss
-  most of these. The linkage should also match `AEARCTR-\d{7}` (and the bare
-  trial number in context) in full text, from sources that index full text.
-  The trial-level DOI `10.1257/rct.<n>` is the right key on the DOI side.
+On each Pages build, the workflow downloads the full committed export from
+`registry-mentions` on `main` when `REGISTRY_MENTIONS_TOKEN` is set. Create a
+fine-grained PAT scoped to `larsvilhuber/registry-mentions` with **Contents**
+set to **Read-only**, then store it as an Actions repository secret named
+`REGISTRY_MENTIONS_TOKEN` in `registry-frontpage-draft`. Without the secret,
+the workflow builds the Registry-only site.
+
+The Pages site is public. Enabling this integration includes harvested work
+metadata in the generated registration HTML, including while the panel is
+collapsed. The source export and the harvest database stay in the source
+repository.
 
 ### Candidate data sources (checked 2026-12-09)
 
@@ -249,8 +254,6 @@ found while building that bear on it:
   key; not tested.
 - **Google Scholar**: no API, and its terms forbid scraping. Not usable.
 
-The mentions pipeline is being built in a separate repository; this site will
-consume its output as `data/citations.json`.
 
 ## Licence notice
 
@@ -269,13 +272,13 @@ notice is new, not a restoration of previous wording.
 
 ## Page layout: navigation, citing, and reference-manager export
 
-**"On this page" navigation.** A trial page's sections are listed in a sidebar
-fixed to the left of the article on wide viewports (from 84rem/~1344px, where
-there is room beside the centered 54rem content column), or in a collapsed
-`<details>` just under the title otherwise. Both markups are always in the
-DOM -- `layouts/_partials/trial-toc.html` renders both, `static/css/main.css`
-switches which is visible by media query -- so this needs no JavaScript and
-degrades correctly with it off.
+**"On this page" navigation.** From 72rem (1152 CSS pixels at the default font
+size), the section list sits to the left of the registration, including when
+the right-hand add-on column is open. Below that width it becomes a disclosure
+above the record. The right-hand column fits from 60rem up. At smaller widths
+the panels stack above the record. The full layout grows to 104rem, with a
+separate 76ch limit for long registration paragraphs. The navigation works
+without JavaScript.
 
 **"How to cite" moved to the top**, directly under the title, as a `<details
 open>` block so it is collapsible but visible by default. It now also links a
@@ -376,7 +379,6 @@ build catches.
 
 ## Known gaps
 
-- Article-to-citation linkage is unresolved (see above) — deliberately deferred.
 - Author names come from free-text database fields. 21 authors across the full
   export have single-token names (including one, `NBER`, that is an
   organisation), so `citation_author` for those is a bare token. The source
