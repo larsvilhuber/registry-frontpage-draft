@@ -1,0 +1,26 @@
+{{- $leads := slice -}}
+{{- with .snapshot.openalex_suggestions -}}
+  {{- $leads = index . (string $.trial.number) -}}
+{{- end -}}
+<aside class="registry-addon-panel" id="openalex-suggestions" data-addon-content="openalex" aria-labelledby="openalex-suggestions-heading" hidden>
+  <p class="registry-addon-source">External data · unverified leads</p>
+  <h2 id="openalex-suggestions-heading">OpenAlex suggests</h2>
+  {{ with $leads }}
+    <ol class="citation-list">
+      {{ range $i, $work := . }}
+        {{ $tooltipID := printf "openalex-lead-explanation-%d" $i }}
+        <li>
+          <div class="openalex-lead">
+            <button class="openalex-explanation" type="button" aria-label="Why OpenAlex suggests this work" aria-describedby="{{ $tooltipID }}">
+              <img class="mention-icon" src="{{ "img/openalex.svg" | relURL }}" alt="">
+            </button>
+            {{ partial "mention-work.html" $work }}
+            <span class="openalex-tooltip" id="{{ $tooltipID }}" role="tooltip">OpenAlex lists the registration record in this work's referenced_works field. The link is unverified.</span>
+          </div>
+        </li>
+      {{ end }}
+    </ol>
+  {{ else }}
+    <p>No OpenAlex leads are available for this registration in the snapshot.</p>
+  {{ end }}
+</aside>

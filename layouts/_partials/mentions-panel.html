@@ -1,16 +1,14 @@
 {{- $snapshot := .snapshot -}}
-{{- $minConfidence := float site.Params.mentionsMinConfidence -}}
 {{- $works := slice -}}
 {{- with $snapshot.trials -}}
   {{- with index . (string $.trial.number) -}}
-    {{- $works = where .works "confidence" "ge" $minConfidence -}}
+    {{- $works = where .works "display_state" "in" (slice "ai_accept" "ai_uncertain" "human_accept" "human_uncertain") -}}
   {{- end -}}
 {{- end -}}
 <aside class="registry-addon-panel" id="research-mentions" data-addon-content="mentions" aria-labelledby="research-mentions-heading" hidden>
   <p class="registry-addon-source">External data · registry-mentions pilot</p>
   <h2 id="research-mentions-heading">Research mentions</h2>
   <p>Links compiled from paper references, full-text mentions and Registry-listed papers.</p>
-  <p class="muted">Minimum match confidence {{ printf "%.2f" $minConfidence }}.</p>
   {{ if $works }}<p class="muted">Work links open in a new tab or window.</p>{{ end }}
   {{ with $snapshot.generated_at }}
     <p class="muted">Snapshot from <time datetime="{{ . }}">{{ time.Format "January 2, 2006" . }}</time>.</p>
@@ -18,17 +16,19 @@
   {{ with $works }}
     <ol class="citation-list">
       {{ range . }}
-        {{ $title := or .title .doi "Untitled work" }}
         <li>
-          {{ if and .url (findRE "^https?://" .url) }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}
-          {{ if or .authors .year .venue }}
-            <div>{{ with .authors }}{{ delimit . ", " }}{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .venue }} · {{ . }}{{ end }}</div>
+          {{ if in (slice "human_accept" "human_uncertain") .display_state }}
+            <img class="mention-icon" src="{{ "img/review-check.svg" | relURL }}" alt="Human reviewed">
+          {{ else if eq .display_state "ai_uncertain" }}
+            <span class="mention-uncertain" role="img" aria-label="AI uncertain" title="AI uncertain">?</span>
           {{ end }}
+          {{ partial "mention-work.html" . }}
+          {{ if eq .display_state "human_uncertain" }}<div class="muted">Human review found the link uncertain.</div>{{ end }}
           {{ if in .mention_types "registry_link" }}<div class="muted">Listed by the Registry</div>{{ end }}
         </li>
       {{ end }}
     </ol>
   {{ else }}
-    <p>No mentions in this snapshot meet the display threshold.</p>
+    <p>No assessed links are available for this registration in the snapshot.</p>
   {{ end }}
 </aside>
